@@ -17,7 +17,7 @@ function generatePromptsJson() {
 
       if (stat.isDirectory()) {
         walk(fullPath);
-      } else if (file.endsWith('.md')) {
+      } else if (file.endsWith('.md') && fullPath !== path.join(promptsDir, 'template.md')) {
         const content = fs.readFileSync(fullPath, 'utf-8');
 
         // Extract metadata using regex
@@ -43,6 +43,9 @@ function generatePromptsJson() {
   }
 
   walk(promptsDir);
+
+  // deterministic output (directory read order varies by OS/CI runner)
+  promptFiles.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
 
   fs.writeFileSync(outputFile, JSON.stringify(promptFiles, null, 2), 'utf-8');
   console.log(`prompts.json generated successfully with ${promptFiles.length} prompts.`);

@@ -139,11 +139,11 @@ def update_readme(prompts):
         "python scripts/update_index.py",
         "```",
         "",
-         "### 💡 Tip: Run the indexing script from Local Drive C in Windows:",
+         "Run the indexing script from the repository root (any OS):",
         "",
         "```powershell",
-        "cd C:/Projects/prompts-repo",
-        "python scripts/update_index.py",
+        "cd prompts-repo",
+        "python scripts/update_index.py --readme",
         "```",
         "### 💡 Tip: To Update Files",
         "```",
@@ -181,7 +181,8 @@ def update_readme(prompts):
         "[Flaticon](https://www.flaticon.com/free-icons/layout)"
     ])
     
-    with open('README.md', 'w', encoding='utf-8') as f:
+    repo_root = Path(__file__).parent.parent
+    with open(repo_root / 'README.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(content))
 
 def update_categories(prompts):
@@ -215,13 +216,19 @@ def update_categories(prompts):
             content.append(f"- [{prompt['title']}]({prompt['path']}) - {prompt['description']}")
         content.append("")
     
-    with open('categories.md', 'w', encoding='utf-8') as f:
+    repo_root = Path(__file__).parent.parent
+    with open(repo_root / 'categories.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(content))
 
 def main():
+    import sys
     prompts_dir = 'prompts'
     prompts = collect_prompts(prompts_dir)
-    update_readme(prompts)
+    # Default: only regenerate categories.md. The hand-maintained README.md
+    # (githubfixer template) must not be clobbered accidentally; pass
+    # --readme to run the legacy full-README regeneration explicitly.
+    if '--readme' in sys.argv[1:]:
+        update_readme(prompts)
     update_categories(prompts)
     print("Index files updated successfully.")
 

@@ -1,4 +1,4 @@
-pycache/
+__pycache__/
 *.pyc
 .venv/
 *.egg-info/
@@ -9,7 +9,6 @@ node_modules/
 
 # Node.js dependencies
 node_modules/
-package-lock.json
 
 # Logs
 logs/
@@ -25,3 +24,9 @@ out/
 # OS-specific files
 .DS_Store
 Thumbs.db
+
+# Added by githubfixer audit (2026-12-12)
+*.py[cod]
+.env.*
+!.env.example
+*.tmp
